@@ -458,6 +458,9 @@ struct aws_http_stream *s_make_request(
     stream->base.request_method = aws_http_str_to_method(method);
     struct aws_byte_cursor path;
     aws_http_message_get_request_path(options->request, &path);
+    printf("Method: %.*s\n", (int)method.len, method.ptr);
+    printf("Path: %.*s\n", (int)path.len, path.ptr);
+
     AWS_LOGF_DEBUG(
         AWS_LS_HTTP_STREAM,
         "id=%p: Created client request on connection=%p: " PRInSTR " " PRInSTR " " PRInSTR,
